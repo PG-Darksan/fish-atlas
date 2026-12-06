@@ -2,7 +2,7 @@
 
 日本近海・淡水・外洋・深海に生息する代表的な魚種36種を図鑑・捌き方ステップ図解・海流＆水深別生息マップ・部位ガイド・安全知識・魚検定クイズで体系的にまとめた静的Webサイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/fish-atlas/
+- **公開URL（GitHub Pages）**: https://fish-atlas.hisator-notebook.com/
 
 ## 主な機能・収録コンテンツ
 
