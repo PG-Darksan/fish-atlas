@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魚類大鑑（Fish Atlas）— 魚の種類・捌き方・生息範囲＆水深マップ完全図鑑</title>
+  <meta
+    name="description"
+    content="日本近海・淡水・深海の主要魚種36種を図鑑・旬カレンダー・三枚おろし/五枚おろし/背開き/手開き等のステップ図解・日本近海海流＆水深生息マップ・部位ガイド・食中毒＆寄生虫安全知識・魚検定クイズで徹底解説する総合Web図鑑。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="魚類大鑑（Fish Atlas）— 魚の種類・捌き方・生息範囲完全図鑑" />
+  <meta
+    property="og:description"
+    content="36種の魚類図鑑、7技法の捌き方ステップ図解、日本近海の海流＆水深別生息マップ、部位ガイド、鮮度・安全知識、魚検定クイズを1つにまとめた総合Webアーカイブ。"
+  />
+  <meta property="og:locale" content="ja_JP" />
+  <meta name="theme-color" content="#12314d" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       HEADER & STICKY NAVIGATION + LIVE VISITOR PILL
+       ====================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home-link">
+        <img class="brand-mark" src="./favicon.svg" width="36" height="36" alt="魚類大鑑ロゴ" />
+        <span class="brand-text">
+          <span class="brand-title">魚類大鑑</span>
+          <span class="brand-sub">FISH ATLAS · JAPAN</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#species">魚種図鑑</a>
+        <a class="nav-link" href="#filleting">捌き方ラボ</a>
+        <a class="nav-link" href="#anatomy">部位ガイド</a>
+        <a class="nav-link" href="#habitat">生息・水深マップ</a>
+        <a class="nav-link" href="#tools-safety">包丁・旬・安全</a>
+        <a class="nav-link" href="#quiz">魚検定</a>
+      </nav>
+
+      <div class="header-right">
+        <a
+          href="#visitor-counter"
+          class="header-visitor-pill"
+          id="header-visitor-badge"
+          title="累計来客数（クリックで詳細カウンターへ移動）"
+        >
+          <span class="vc-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="header-visitor-label">来客数</span>
+          <span class="header-visitor-num" id="header-visitor-count">---</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="メニューを開く"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav-drawer">
+      <div class="container mobile-nav-list">
+        <a href="#species">魚種図鑑 (36種)</a>
+        <a href="#filleting">捌き方ラボ (7技法)</a>
+        <a href="#anatomy">魚体部位ガイド</a>
+        <a href="#habitat">生息・水深マップ</a>
+        <a href="#tools-safety">包丁・旬・安全</a>
+        <a href="#quiz">魚検定クイズ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">ICHTHYOLOGY &amp; CULINARY FIELD GUIDE</p>
+          <h1 class="hero-title" id="hero-heading">
+            魚の種類・<span class="hero-title-accent">捌き方</span>・<br />
+            生息範囲がひと目でわかる図鑑
+          </h1>
+          <p class="hero-lead">
+            日本の海と川に棲む代表的な魚36種を徹底網羅。三枚おろし・五枚おろし・背開き・手開きなどの実践的な捌き方ステップ図解から、黒潮・親潮の海流と水深帯ごとの生息マップ、鮮度の見極め、アニサキスや毒魚の安全知識までを1つの図鑑にまとめました。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#species" class="btn btn-primary" id="hero-cta-species">魚種図鑑を探す（36種）</a>
+            <a href="#filleting" class="btn btn-outline" id="hero-cta-filleting">捌き方ステップ図解を見る</a>
+          </div>
+
+          <div class="hero-stats" aria-label="収録データ概要">
+            <div class="hero-stat">
+              <span class="hero-stat-val">36種</span>
+              <span class="hero-stat-label">海水・淡水・深海魚</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-val">7技法</span>
+              <span class="hero-stat-label">包丁ライン図解付き</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-val">8海域</span>
+              <span class="hero-stat-label">海流＆水深別マップ</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-val">24問</span>
+              <span class="hero-stat-label">解説付き魚検定クイズ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="hero-plate" style="margin: 0;">
+            <img
+              src="./assets/hero-fish-atlas.jpg"
+              width="1376"
+              height="768"
+              alt="日本近海を代表する5魚種（マダイ・マアジ・マサバ・ヒラメ・シロザケ）の博物画プレート"
+            />
+            <figcaption class="hero-plate-caption">
+              <strong>収録代表魚種プレート</strong>
+              <span>マダイ / マアジ / マサバ / ヒラメ / シロザケ</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: 魚種完全図鑑 (36種)
+         ==================================================================== -->
+    <section class="section" id="species" aria-labelledby="species-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">01 · SPECIES ENCYCLOPEDIA</p>
+          <h2 class="section-title" id="species-heading">魚種完全図鑑（全36種）</h2>
+          <p class="section-desc">
+            青魚・白身魚・サケ類・淡水魚・深海魚・暖海高級魚までを横断検索。カードをクリックすると、12ヶ月の旬カレンダー、生息水深レンジ、見分け方、おすすめの捌き方と安全上の注意点を詳しく確認できます。
+          </p>
+        </header>
+
+        <div class="catalog-controls" role="region" aria-label="魚種の検索と絞り込み">
+          <div class="catalog-top-row">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="species-search" class="sr-only">魚名・漢字・料理・生息域で検索</label>
+              <input
+                type="search"
+                id="species-search"
+                class="search-input"
+                placeholder="魚名・漢字・特徴・料理で検索（例：鯖、深海、天ぷら、三枚）"
+              />
+            </div>
+
+            <div>
+              <label for="filter-habitat" class="sr-only">生息環境で絞り込み</label>
+              <select id="filter-habitat" class="filter-select">
+                <option value="all">すべての生息域</option>
+                <option value="coastal">沿岸・岩礁・内湾</option>
+                <option value="pelagic">沖合・外洋回遊</option>
+                <option value="benthic">砂泥底・大陸棚</option>
+                <option value="deep">中深層・深海 (200m+)</option>
+                <option value="anadromous">遡河回遊（海⇄川）</option>
+                <option value="brackish">汽水域・河口</option>
+                <option value="freshwater">淡水・河川・湖沼</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="filter-method" class="sr-only">推奨捌き方で絞り込み</label>
+              <select id="filter-method" class="filter-select">
+                <option value="all">すべての捌き方</option>
+                <option value="sanmai">三枚おろし</option>
+                <option value="gomai">五枚おろし</option>
+                <option value="hiraki">背開き・腹開き</option>
+                <option value="tebiraki">手開き</option>
+                <option value="prep">下処理・丸ごと・特殊</option>
+                <option value="sashimi">刺身仕上げ・専門処理</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sort-species" class="sr-only">並び替え</label>
+              <select id="sort-species" class="filter-select">
+                <option value="default">図鑑順（分類別）</option>
+                <option value="diff_asc">捌きやすい順（★→★★★★★）</option>
+                <option value="depth_desc">生息水深が深い順</option>
+                <option value="length_desc">体長が大きい順</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="category-pills" id="category-pills" role="group" aria-label="分類フィルター"></div>
+
+          <div class="catalog-meta-row">
+            <span class="catalog-count" id="catalog-count">表示中：<strong>36</strong> / 36 種</span>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-filters-btn">条件をリセット</button>
+          </div>
+        </div>
+
+        <div class="species-grid" id="species-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: 捌き方ステップ図解ラボ & 魚体部位ガイド
+         ==================================================================== -->
+    <section class="section section-tint" id="filleting" aria-labelledby="filleting-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">02 · INTERACTIVE FILLETING STUDIO</p>
+          <h2 class="section-title" id="filleting-heading">捌き方ステップ図解ラボ（全7技法）</h2>
+          <p class="section-desc">
+            基本の下処理から「三枚おろし」「大名おろし」「五枚おろし」「背開き・腹開き」「手開き」「皮引き・刺身造り」まで。赤い破線の包丁ラインと刃の角度・コツ・失敗リカバリーをステップごとに確認できます。
+          </p>
+        </header>
+
+        <div class="method-tabs" id="method-tabs" role="tablist" aria-label="捌き方技法一覧"></div>
+
+        <div class="fillet-studio" id="fillet-studio" aria-live="polite">
+          <div class="fillet-studio-head">
+            <div>
+              <h3 class="fillet-studio-title" id="fillet-title">三枚おろし</h3>
+              <p class="fillet-studio-summary" id="fillet-summary"></p>
+            </div>
+            <div class="fillet-meta-badges" id="fillet-badges"></div>
+          </div>
+
+          <div class="fillet-studio-body">
+            <div class="diagram-panel">
+              <div class="diagram-canvas" id="fillet-diagram-canvas" aria-label="包丁の入れ方ステップ図解"></div>
+              <div class="blade-badge" id="fillet-blade-angle"></div>
+              <div class="step-nav-row">
+                <button type="button" class="btn btn-outline btn-sm" id="step-prev-btn">← 前の手順</button>
+                <div class="step-dots" id="step-dots" aria-label="手順ステップ選択"></div>
+                <button type="button" class="btn btn-primary btn-sm" id="step-next-btn">次の手順 →</button>
+              </div>
+            </div>
+
+            <div class="step-detail-panel">
+              <h4 class="step-heading" id="step-heading"></h4>
+              <p class="step-desc" id="step-desc"></p>
+
+              <div class="callout-box callout-tip">
+                <strong>プロのコツ・成功のポイント</strong>
+                <span id="step-tip"></span>
+              </div>
+
+              <div class="callout-box callout-warn">
+                <strong>よくある失敗と注意点</strong>
+                <span id="step-mistake"></span>
+              </div>
+
+              <div class="modal-section-card" style="padding: 13px 16px;">
+                <h4 style="font-size:0.9rem; margin-bottom:6px;">この技法で使う道具</h4>
+                <div class="dish-tags" id="fillet-tools-list" style="margin-top:0;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fillet-target-strip">
+            <strong>代表的な対象魚（クリックで図鑑を表示）：</strong>
+            <div id="fillet-target-fish" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+        </div>
+
+        <!-- インタラクティブ魚体部位ガイド -->
+        <div class="anatomy-block" id="anatomy" aria-labelledby="anatomy-heading">
+          <p class="section-kicker" style="margin-bottom:4px;">ANATOMY &amp; CUTS MAP</p>
+          <h3 class="section-title" id="anatomy-heading" style="font-size:1.55rem; margin-bottom:6px;">
+            魚の部位マップ（クリックで味・脂・捌き方を確認）
+          </h3>
+          <p class="section-desc">
+            兜・カマ・ハラス・背身・血合い・ぜいごなど、魚体10部位の役割と一番美味しい食べ方をインタラクティブに探索できます。
+          </p>
+
+          <div class="anatomy-grid">
+            <div>
+              <div class="anatomy-svg-wrap" id="anatomy-svg-wrap"></div>
+              <div class="anatomy-part-pills" id="anatomy-part-pills" role="group" aria-label="部位選択ボタン"></div>
+            </div>
+
+            <div class="anatomy-info-card" id="anatomy-info-card" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook 公式アイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">魚図鑑ノート・捌き方動画・釣果マップ・レシピPDFを、1つのワークスペースに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF直接ペン書き込み・Office / Markdown 編集・広告なしの集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）＆3大 AI CLI 連携を1つに統合したオールインワン・ワークスペース。魚種ごとの旬や捌き方メモ、釣り場ポイント整理、料理レシピの体系化に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体図ミニマップ</li>
+              <li>PDF ペン書込 / Office / Markdown</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI連携 ＆ 4画面分割ワークスペース</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-sponsor"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 3: 生息範囲・海流＆水深マップ
+         ==================================================================== -->
+    <section class="section" id="habitat" aria-labelledby="habitat-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">03 · HABITAT, CURRENTS &amp; DEPTH ATLAS</p>
+          <h2 class="section-title" id="habitat-heading">生息範囲・日本近海海流＆水深マップ</h2>
+          <p class="section-desc">
+            日本列島を取り巻く「黒潮（暖流）」「親潮（寒流）」「対馬海流」と、清流から水深1,000mの深海まで。エリアと水深帯の2つの視点から、どの魚がどこに棲んでいるかを視覚的に探索できます。
+          </p>
+        </header>
+
+        <div class="habitat-tabs" role="tablist" aria-label="生息マップ表示切替">
+          <button type="button" class="pill-btn is-active" id="tab-sea-map" data-habitat-tab="sea-map" role="tab" aria-selected="true">
+            日本近海・海流マップ（8エリア）
+          </button>
+          <button type="button" class="pill-btn" id="tab-depth-map" data-habitat-tab="depth-map" role="tab" aria-selected="false">
+            水深帯・環境ゾーン別分布（淡水〜深海）
+          </button>
+        </div>
+
+        <!-- View A: 日本近海・海流マップ -->
+        <div class="habitat-panel is-active" id="panel-sea-map">
+          <div class="map-layout">
+            <div class="japan-map-card">
+              <svg id="japan-currents-svg" viewBox="0 0 560 520" role="img" aria-label="日本列島と主要海流（黒潮・親潮・対馬海流）および8つの生息エリア地図">
+                <defs>
+                  <linearGradient id="oceanBg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c9dfeb"/>
+                    <stop offset="100%" stop-color="#dfeef5"/>
+                  </linearGradient>
+                  <marker id="arrowWarm" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#c94a38"/>
+                  </marker>
+                  <marker id="arrowCold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b6b84"/>
+                  </marker>
+                  <marker id="arrowTsushima" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97b38"/>
+                  </marker>
+                </defs>
+
+                <rect width="560" height="520" rx="14" fill="url(#oceanBg)"/>
+
+                <!-- Grid lines subtle lat/lon -->
+                <g stroke="#12314d" stroke-opacity="0.07" stroke-dasharray="4 6">
+                  <line x1="0" y1="110" x2="560" y2="110"/>
+                  <line x1="0" y1="220" x2="560" y2="220"/>
+                  <line x1="0" y1="330" x2="560" y2="330"/>
+                  <line x1="0" y1="430" x2="560" y2="430"/>
+                  <line x1="140" y1="0" x2="140" y2="520"/>
+                  <line x1="280" y1="0" x2="280" y2="520"/>
+                  <line x1="420" y1="0" x2="420" y2="520"/>
+                </g>
+
+                <!-- Sea labels -->
+                <text x="148" y="198" fill="#1d4d6b" font-size="13" font-weight="600" opacity="0.55" letter-spacing="4">日本海</text>
+                <text x="412" y="346" fill="#1d4d6b" font-size="13" font-weight="600" opacity="0.55" letter-spacing="4">太平洋</text>
+                <text x="38" y="422" fill="#1d4d6b" font-size="11.5" font-weight="600" opacity="0.55" letter-spacing="2">東シナ海</text>
+                <text x="382" y="34" fill="#1d4d6b" font-size="11" font-weight="600" opacity="0.55" letter-spacing="2">オホーツク海</text>
+
+                <!-- Currents: Oyashio (Cold) -->
+                <path d="M 526 66 C 488 122 456 176 426 230" fill="none" stroke="#1b6b84" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowCold)" opacity="0.82"/>
+                <text x="460" y="160" fill="#155066" font-size="11" font-weight="700">親潮（寒流）</text>
+
+                <!-- Currents: Kuroshio (Warm) -->
+                <path d="M 105 498 C 165 445 215 395 278 360 C 335 328 386 296 446 254 C 474 236 502 228 532 224" fill="none" stroke="#c94a38" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrowWarm)" opacity="0.82"/>
+                <text x="305" y="378" fill="#a83424" font-size="11.5" font-weight="700">黒潮（暖流）</text>
+
+                <!-- Currents: Tsushima Current (Warm branch) -->
+                <path d="M 110 436 C 120 375 150 318 205 266 C 258 216 300 175 344 128" fill="none" stroke="#d97b38" stroke-width="4" stroke-dasharray="9 6" stroke-linecap="round" marker-end="url(#arrowTsushima)" opacity="0.85"/>
+                <text x="155" y="264" fill="#a35217" font-size="11" font-weight="700">対馬海流</text>
+
+                <!-- Shiome (Front) Highlight -->
+                <ellipse cx="430" cy="242" rx="34" ry="18" fill="#ffffff" fill-opacity="0.45" stroke="#0f5c6e" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="430" y="246" text-anchor="middle" fill="#0f5c6e" font-size="10.5" font-weight="700">潮目</text>
+
+                <!-- Stylized Japan Archipelago -->
+                <g fill="#e8e2d3" stroke="#6f7c78" stroke-width="1.4" stroke-linejoin="round">
+                  <!-- Hokkaido -->
+                  <path d="M 392 48 L 434 52 L 474 78 L 460 108 L 424 124 L 392 118 L 374 134 L 364 114 L 382 86 Z"/>
+                  <!-- Honshu -->
+                  <path d="M 368 148 L 395 162 L 404 214 L 388 268 L 364 302 L 326 318 L 284 316 L 238 320 L 182 328 L 166 320 L 196 302 L 246 286 L 288 274 L 318 250 L 344 216 L 352 174 Z"/>
+                  <!-- Shikoku -->
+                  <path d="M 218 334 L 262 328 L 268 352 L 236 364 L 210 352 Z"/>
+                  <!-- Kyushu -->
+                  <path d="M 148 338 L 186 340 L 194 378 L 174 416 L 146 410 L 136 374 Z"/>
+                  <!-- Okinawa / Nansei Islands -->
+                  <circle cx="118" cy="444" r="5"/>
+                  <circle cx="98" cy="466" r="7"/>
+                  <circle cx="72" cy="488" r="5"/>
+                  <circle cx="52" cy="496" r="4"/>
+                </g>
+
+                <!-- Interactive Region Pins (hydrated & clickable via app.js) -->
+                <g id="map-region-pins">
+                  <g class="region-pin is-active" data-region="hokkaido" transform="translate(425, 86)">
+                    <circle class="pin-ring" r="14"/>
+                    <circle r="5" fill="#12314d"/>
+                    <text x="0" y="-20" text-anchor="middle">北海道・オホーツク</text>
+                  </g>
+                  <g class="region-pin" data-region="sanriku" transform="translate(415, 206)">
+                    <circle class="pin-ring" r="14"/>
+                    <circle r="5" fill="#12314d"/>
+                    <text x="20" y="4" text-anchor="start">三陸・常磐沖</text>
+                  </g>
+                  <g class="region-pin" data-region="japan_sea" transform="translate(248, 222)">
+                    <circle class="pin-ring" r="14"/>
+                    <circle r="5" fill="#12314d"/>
+                    <text x="0" y="-20" text-anchor="middle">日本海沿岸</text>
+                  </g>
+                  <g class="region-pin" data-region="pacific" transform="translate(366, 328)">
+                    <circle class="pin-ring" r="14"/>
+                    <circle r="5" fill="#12314d"/>
+                    <text x="18" y="4" text-anchor="start">関東・太平洋沿岸</text>
+                  </g>
+                  <g class="region-pin" data-region="seto" transform="translate(232, 318)">
+                    <circle class="pin-ring" r="13"/>
+                    <circle r="4.5" fill="#12314d"/>
+                    <text x="-8" y="-18" text-anchor="middle">瀬戸内海</text>
+                  </g>
+                  <g class="region-pin" data-region="kyushu" transform="translate(152, 376)">
+                    <circle class="pin-ring" r="14"/>
+                    <circle r="5" fill="#12314d"/>
+                    <text x="-20" y="4" text-anchor="end">九州・東シナ海</text>
+                  </g>
+                  <g class="region-pin" data-region="okinawa" transform="translate(98, 466)">
+                    <circle class="pin-ring" r="13"/>
+                    <circle r="4.5" fill="#12314d"/>
+                    <text x="18" y="6" text-anchor="start">沖縄・南西諸島</text>
+                  </g>
+                  <g class="region-pin" data-region="freshwater" transform="translate(328, 266)">
+                    <circle class="pin-ring" r="13"/>
+                    <circle r="4.5" fill="#387250"/>
+                    <text x="0" y="27" text-anchor="middle">日本の河川・湖沼</text>
+                  </g>
+                </g>
+              </svg>
+
+              <div class="map-legend">
+                <span class="legend-item"><span class="legend-line" style="background:#c94a38;"></span>黒潮（暖流）</span>
+                <span class="legend-item"><span class="legend-line" style="background:#1b6b84;"></span>親潮（寒流）</span>
+                <span class="legend-item"><span class="legend-line" style="background:#d97b38;"></span>対馬海流（暖流）</span>
+                <span class="legend-item">ピンをクリックして魚種を表示</span>
+              </div>
+            </div>
+
+            <div class="region-info-card" aria-live="polite">
+              <div class="region-pills" id="region-pills" role="group" aria-label="海域選択"></div>
+              <div id="region-detail-body"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View B: 水深帯・環境ゾーン別分布 -->
+        <div class="habitat-panel" id="panel-depth-map">
+          <figure class="depth-artwork-card" style="margin: 0 0 22px;">
+            <img
+              src="./assets/habitat-ocean-layers.jpg"
+              width="1376"
+              height="768"
+              alt="山間の清流・汽水域・沿岸岩礁・大陸棚・外洋・深海へと連なる魚類の生息断面図"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="depth-grid">
+            <div class="depth-zone-list" id="depth-zone-list" role="tablist" aria-label="水深・環境ゾーン一覧"></div>
+            <div class="depth-detail-card" id="depth-detail-card" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: 包丁・道具、鮮度確認、食中毒安全知識 ＆ 旬カレンダー
+         ==================================================================== -->
+    <section class="section section-tint" id="tools-safety" aria-labelledby="tools-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">04 · TOOLS, FRESHNESS, SAFETY &amp; SEASONS</p>
+          <h2 class="section-title" id="tools-heading">包丁・道具、鮮度の見極め、安全知識 ＆ 旬カレンダー</h2>
+          <p class="section-desc">
+            魚を安全かつ最高に美味しく味わうための実用ガイド。和包丁の選び方、スーパー・魚屋での鮮度チェック、アニサキスや毒魚のリスク回避、そして12ヶ月の旬カレンダーをまとめました。
+          </p>
+        </header>
+
+        <!-- 包丁・道具ガイド -->
+        <div class="tools-hero-grid">
+          <figure class="tools-photo-frame" style="margin:0;">
+            <img
+              src="./assets/filleting-tools-knives.jpg"
+              width="1376"
+              height="768"
+              alt="檜のまな板に並んだ出刃包丁・柳刃包丁・アジ切り包丁・うろこ取り・骨抜き・さらし布"
+              loading="lazy"
+            />
+          </figure>
+          <div class="tools-list" id="tools-list"></div>
+        </div>
+
+        <!-- 鮮度チェック表 -->
+        <h3 class="section-title" style="font-size:1.38rem; margin-bottom:14px;">鮮度の見極め 5つのチェックポイント</h3>
+        <div class="freshness-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">見る部位</th>
+                <th style="width:41%;">新鮮な魚のサイン（◎ 買い！）</th>
+                <th style="width:41%;">鮮度が落ちたサイン（× 避ける）</th>
+              </tr>
+            </thead>
+            <tbody id="freshness-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 安全知識（寄生虫・毒魚・食中毒） -->
+        <h3 class="section-title" style="font-size:1.38rem; margin-bottom:14px;">魚を捌く・食べる前の必須安全知識（寄生虫・食中毒・毒魚）</h3>
+        <div class="safety-grid" id="safety-grid"></div>
+
+        <!-- 12ヶ月 旬カレンダー -->
+        <div class="season-box" id="season-calendar">
+          <p class="section-kicker" style="margin-bottom:4px;">SEASONAL PEAK CALENDAR</p>
+          <h3 class="section-title" style="font-size:1.38rem; margin-bottom:6px;">月別「旬の魚」カレンダー</h3>
+          <p class="section-desc" style="font-size:0.9rem;">
+            月を選ぶと、その時期に脂がのって一番美味しい収録魚種を一覧表示します（魚名クリックで図鑑詳細を表示）。
+          </p>
+          <div class="month-pills" id="month-pills" role="group" aria-label="月選択"></div>
+          <div class="season-fish-grid" id="season-fish-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: 魚検定クイズ (24問バンク)
+         ==================================================================== -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="container">
+        <header class="section-header" style="margin-inline:auto; text-align:center;">
+          <p class="section-kicker">05 · FISH KNOWLEDGE QUIZ</p>
+          <h2 class="section-title" id="quiz-heading">魚類大鑑・魚検定クイズ</h2>
+          <p class="section-desc">
+            魚の見分け方・旬、三枚おろしや五枚おろしの知識、海流と生息範囲、アニサキスやフグ毒の安全対策まで。学んだ知識をゲーム感覚で試してみましょう。
+          </p>
+        </header>
+
+        <div class="quiz-card">
+          <div class="quiz-top-bar">
+            <div class="quiz-modes" id="quiz-modes" role="group" aria-label="クイズ出題モード">
+              <button type="button" class="pill-btn is-active" data-quiz-mode="all">総合（10問）</button>
+              <button type="button" class="pill-btn" data-quiz-mode="species">魚の種類・旬</button>
+              <button type="button" class="pill-btn" data-quiz-mode="filleting">捌き方・部位</button>
+              <button type="button" class="pill-btn" data-quiz-mode="habitat_safety">生息・安全知識</button>
+            </div>
+            <div class="quiz-score-badge" id="quiz-score-badge">スコア：0 / 10</div>
+          </div>
+
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div id="quiz-stage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact HisatorNotebook Pre-Footer Banner (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" style="padding-top:10px; padding-bottom:44px;" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="52"
+              height="52"
+              alt="HisatorNotebook アイコン"
+              loading="lazy"
+            />
+            <div>
+              <h2 class="sponsor-compact-title">
+                <span class="sponsor-compact-badge">PR · 広告</span>
+                HisatorNotebook — マップもノートも動画も 1 つに
+              </h2>
+              <p class="sponsor-compact-desc">
+                Windows / Android 対応。マインドマップ・PDF書き込み・広告なし動画再生・3大AI連携で、魚料理や釣りの知識データベース作りをもっと快適に。
+              </p>
+            </div>
+          </div>
+          <a
+            class="btn btn-primary"
+            id="ad-footer-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com へ ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER & FULL VISITOR COUNTER PANEL
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <section class="visitor-counter-panel" aria-label="来客数カウンター">
+        <div class="vc-heading-wrap">
+          <h2>来客数カウンター（Fish Atlas 訪問ログ）</h2>
+          <div class="vc-status-line">
+            <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+            <span id="vc-status-note">集計データを読み込み中...</span>
+          </div>
+        </div>
+
+        <div class="vc-metrics">
+          <div class="vc-metric-box">
+            <span class="vc-metric-label">累計来客数</span>
+            <span class="vc-metric-val" id="footer-visitor-count">---</span>
+          </div>
+          <div class="vc-metric-box">
+            <span class="vc-metric-label">本日の来客数 (JST)</span>
+            <span class="vc-metric-val" id="today-visitor-count">---</span>
+          </div>
+          <div class="vc-metric-box">
+            <span class="vc-metric-label">あなたの訪問回数</span>
+            <span class="vc-metric-val" id="personal-visit-count">1</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <div>
+          <strong>魚類大鑑（Fish Atlas）</strong> — 魚の種類・捌き方・生息範囲 総合Web図鑑<br />
+          <span>※ フグ類など有毒魚の調理は法令に従い専門免許保持者に委ね、生食時は必ず衛生・寄生虫対策を行ってください。</span>
+        </div>
+        <div class="footer-links">
+          <a href="#species">魚種図鑑</a>
+          <a href="#filleting">捌き方ラボ</a>
+          <a href="#habitat">生息マップ</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       SPECIES DETAIL MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="species-modal" role="dialog" aria-modal="true" aria-labelledby="modal-fish-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="fish-card-category" id="modal-fish-category"></span>
+          <h2 class="fish-name" id="modal-fish-title" style="font-size:1.45rem; margin-top:4px;"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="詳細を閉じる">×</button>
+      </div>
+      <div class="modal-body" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./data-species.js"></script>
+  <script src="./data-filleting.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
