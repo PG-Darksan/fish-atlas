@@ -2276,6 +2276,115 @@ button {
 }
 
 /* ==========================================================================
+   Explainer Video Section (9:16 Vertical Short Player + Chapters)
+   ========================================================================== */
+.video-showcase {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 38px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.video-player-col {
+  display: flex;
+  justify-content: center;
+}
+
+.video-player-frame {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-deep);
+  border: 4px solid var(--bg-deep);
+  box-shadow: var(--shadow-lg);
+}
+
+.video-player-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: var(--bg-deep);
+}
+
+.video-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.video-chapter-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-soft);
+  color: var(--ink-primary);
+  text-align: left;
+  font-size: 0.9rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-out);
+}
+
+.video-chapter-btn:hover {
+  border-color: var(--accent-teal);
+  background: var(--accent-teal-soft);
+  transform: translateX(2px);
+}
+
+.video-chapter-btn.is-active {
+  border-color: var(--accent-indigo);
+  background: rgba(18, 49, 77, 0.08);
+  font-weight: 600;
+}
+
+.video-chapter-btn.is-sponsor {
+  border-color: rgba(168, 108, 28, 0.28);
+  background: var(--accent-amber-soft);
+}
+
+.video-chapter-btn.is-sponsor.is-active {
+  border-color: var(--accent-amber);
+  background: #f5e5c4;
+}
+
+.vc-time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent-indigo);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.video-chapter-btn.is-sponsor .vc-time {
+  background: var(--accent-amber);
+}
+
+.vc-label {
+  line-height: 1.4;
+}
+
+.video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -2288,12 +2397,18 @@ button {
   }
 
   .hero-grid,
+  .video-showcase,
   .fillet-studio-body,
   .anatomy-grid,
   .map-layout,
   .depth-grid,
   .tools-hero-grid {
     grid-template-columns: 1fr;
+  }
+
+  .video-showcase {
+    padding: 22px 18px;
+    gap: 24px;
   }
 
   .species-grid {

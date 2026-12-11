@@ -1483,7 +1483,64 @@
     }
   }
 
+  function initExplainerVideo() {
+    const video = document.getElementById("explainer-video-player");
+    const chapterWrap = document.getElementById("video-chapters");
+    const playToggle = document.getElementById("video-play-toggle");
+    if (!video || !chapterWrap) return;
+
+    const chapterBtns = Array.from(chapterWrap.querySelectorAll("[data-video-seek]"));
+    const chapterTimes = chapterBtns.map((btn) => parseFloat(btn.dataset.videoSeek) || 0);
+
+    function setActiveByTime(cur) {
+      let activeIdx = 0;
+      for (let i = 0; i < chapterTimes.length; i++) {
+        if (cur >= chapterTimes[i] - 0.15) activeIdx = i;
+      }
+      chapterBtns.forEach((btn, idx) => {
+        btn.classList.toggle("is-active", idx === activeIdx);
+      });
+    }
+
+    function syncPlayBtn() {
+      if (!playToggle) return;
+      playToggle.textContent = video.paused ? "▶ 動画を再生する" : "❚❚ 一時停止";
+    }
+
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sec = parseFloat(btn.dataset.videoSeek) || 0;
+        const seekAndPlay = () => {
+          video.currentTime = sec;
+          setActiveByTime(sec);
+          video.play().catch(() => {});
+        };
+        if (video.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          video.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+          video.load();
+        }
+      });
+    });
+
+    playToggle?.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    video.addEventListener("timeupdate", () => setActiveByTime(video.currentTime));
+    video.addEventListener("play", syncPlayBtn);
+    video.addEventListener("pause", syncPlayBtn);
+    video.addEventListener("ended", syncPlayBtn);
+    syncPlayBtn();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initExplainerVideo();
     initSpeciesCatalog();
     initFilletingStudio();
     initAnatomyExplorer();

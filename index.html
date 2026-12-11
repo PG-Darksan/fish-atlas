@@ -53,6 +53,7 @@
       </a>
 
       <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#explainer-video">解説動画</a>
         <a class="nav-link" href="#species">魚種図鑑</a>
         <a class="nav-link" href="#filleting">捌き方ラボ</a>
         <a class="nav-link" href="#anatomy">部位ガイド</a>
@@ -92,6 +93,7 @@
 
     <div class="mobile-nav" id="mobile-nav-drawer">
       <div class="container mobile-nav-list">
+        <a href="#explainer-video">解説動画 (約60秒)</a>
         <a href="#species">魚種図鑑 (36種)</a>
         <a href="#filleting">捌き方ラボ (7技法)</a>
         <a href="#anatomy">魚体部位ガイド</a>
@@ -121,6 +123,7 @@
           <div class="hero-actions">
             <a href="#species" class="btn btn-primary" id="hero-cta-species">魚種図鑑を探す（36種）</a>
             <a href="#filleting" class="btn btn-outline" id="hero-cta-filleting">捌き方ステップ図解を見る</a>
+            <a href="#explainer-video" class="btn btn-coral" id="hero-cta-video">▶ 解説動画（約60秒）</a>
           </div>
 
           <div class="hero-stats" aria-label="収録データ概要">
@@ -156,6 +159,83 @@
               <span>マダイ / マアジ / マサバ / ヒラメ / シロザケ</span>
             </figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXPLAINER VIDEO SECTION (9:16 Short · 日本語ナレーション＆字幕付き)
+         ==================================================================== -->
+    <section class="section section-tint" id="explainer-video" aria-labelledby="video-heading">
+      <div class="container">
+        <div class="video-showcase">
+          <div class="video-player-col">
+            <div class="video-player-frame">
+              <video
+                id="explainer-video-player"
+                controls
+                playsinline
+                preload="metadata"
+                poster="./assets/fish-atlas-explainer-poster.jpg"
+                aria-label="魚類大鑑 解説動画（約60秒・縦長9:16・日本語ナレーション＆字幕付き）"
+              >
+                <source src="./assets/fish-atlas-explainer.mp4" type="video/mp4" />
+                お使いのブラウザは HTML5 動画再生に対応していません。
+              </video>
+            </div>
+          </div>
+
+          <div class="video-info-col">
+            <p class="section-kicker" style="margin-bottom:6px;">EXPLAINER VIDEO · 9:16 SHORT (59s)</p>
+            <h2 class="section-title" id="video-heading" style="margin-bottom:10px;">
+              約60秒でわかる「魚類大鑑」解説動画
+            </h2>
+            <p class="section-desc" style="margin-bottom:20px;">
+              魚36種の見分け方・三枚おろしの基本・海流と深海の生息マップ・鮮度とアニサキス対策を、日本語ナレーション・BGM・字幕付きの縦長ショート動画（1080×1920）に凝縮。終盤にスポンサー（HisatorNotebook）の案内を含む
+            </p>
+
+            <div class="video-chapters" id="video-chapters" role="list" aria-label="動画チャプター一覧">
+              <button type="button" class="video-chapter-btn is-active" data-video-seek="0" role="listitem">
+                <span class="vc-time">0:00</span>
+                <span class="vc-label">導入・収録データ概要</span>
+              </button>
+              <button type="button" class="video-chapter-btn" data-video-seek="5.0" role="listitem">
+                <span class="vc-time">0:05</span>
+                <span class="vc-label">魚種完全図鑑（36種・サケは白身魚・旬カレンダー）</span>
+              </button>
+              <button type="button" class="video-chapter-btn" data-video-seek="15.15" role="listitem">
+                <span class="vc-time">0:15</span>
+                <span class="vc-label">捌き方ラボ（三枚おろし「腹→背→背→腹」・包丁15°・7技法）</span>
+              </button>
+              <button type="button" class="video-chapter-btn" data-video-seek="24.95" role="listitem">
+                <span class="vc-time">0:25</span>
+                <span class="vc-label">海流＆水深マップ（黒潮×親潮の潮目・清流〜深海1,000m）</span>
+              </button>
+              <button type="button" class="video-chapter-btn" data-video-seek="34.2" role="listitem">
+                <span class="vc-time">0:34</span>
+                <span class="vc-label">鮮度チェック・アニサキス対策・魚検定クイズ24問</span>
+              </button>
+              <button type="button" class="video-chapter-btn is-sponsor" data-video-seek="44.95" role="listitem">
+                <span class="vc-time">0:45</span>
+                <span class="vc-label">PR · 広告：HisatorNotebook ご案内</span>
+              </button>
+              <button type="button" class="video-chapter-btn" data-video-seek="54.65" role="listitem">
+                <span class="vc-time">0:54</span>
+                <span class="vc-label">サイト案内（fish-atlas.hisator-notebook.com）</span>
+              </button>
+            </div>
+
+            <div class="video-actions">
+              <button type="button" class="btn btn-primary" id="video-play-toggle">▶ 動画を再生する</button>
+              <a
+                class="btn btn-outline"
+                href="./assets/fish-atlas-explainer.mp4"
+                download="fish-atlas-explainer.mp4"
+              >
+                MP4をダウンロード（1080×1920）
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -665,6 +745,7 @@
           <span>※ フグ類など有毒魚の調理は法令に従い専門免許保持者に委ね、生食時は必ず衛生・寄生虫対策を行ってください。</span>
         </div>
         <div class="footer-links">
+          <a href="#explainer-video">解説動画</a>
           <a href="#species">魚種図鑑</a>
           <a href="#filleting">捌き方ラボ</a>
           <a href="#habitat">生息マップ</a>
